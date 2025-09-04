@@ -1,0 +1,120 @@
+# 文件夹监听器配置文件
+# -*- coding: utf-8 -*-
+
+# 监听配置
+monitor:
+  # 要监听的文件夹路径列表（支持多路径）
+  folders:
+    - path: "D:\\OneDrive\\Email attachments from Power Automate"
+      name: "数据文件夹监听"
+      enabled: true
+      # 为这个文件夹配置特定的HTTP目标URL
+      http_target: "http://127.0.0.1:5001/csv"
+#    - path: "D:/your_project/data_folder"
+#      name: "数据文件夹监听"
+#      enabled: true
+    # 可以添加更多监听路径
+    # - path: "其他路径"
+    #   name: "其他描述"
+    #   enabled: false
+
+  # 监听设置
+  settings:
+    # 是否监听子文件夹
+    listen_subfolders: true
+    
+    # 监听间隔（秒）- 持续监听模式下的休眠间隔
+    monitor_interval: 1
+    
+    # 事件处理延迟（秒）- 避免频繁触发
+    event_delay: 0.5
+    
+    # 监听完成后停止时间（秒）
+    # 设置为0表示持续监听，不自动停止
+    stop_after_event: 0
+    
+    # 持续监听模式下的休眠间隔（秒）
+    # 较小的值响应更快但消耗更多CPU，较大的值节省CPU但响应稍慢
+    continuous_sleep_interval: 5
+    
+    # 是否启用文件过滤
+    enable_file_filter: true
+    
+    # 监听的文件类型
+    watched_extensions: ['.xlsx', '.xls', '.csv']
+    
+    # 忽略的文件夹
+    ignored_folders: ['.git', '__pycache__', '.vscode', 'node_modules']
+
+# 事件监听配置
+events:
+  # 只监听创建和修改事件
+  listen_types:
+    - "created"
+    - "modified"
+  
+  # 不监听删除和移动事件
+  ignore_types:
+    - "deleted"
+    - "moved"
+  
+  # 是否检查文件MD5变化
+  check_md5: true
+  
+  # MD5检查间隔（秒）
+  md5_check_interval: 5
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  file: "monitor.log"
+
+# 执行配置
+execution:
+  # 执行完成后是否自动重启监听
+  # 由于设置为持续监听，这里设为false避免不必要的重启
+  auto_restart: false
+  
+  # 最大重启次数（0表示无限制）
+  max_restart_count: 0
+  
+  # 重启间隔（秒）
+  restart_interval: 0
+
+# HTTP配置
+http:
+  # 是否启用HTTP通知功能
+  enabled: true
+  
+  # 默认目标服务器基础URL（当文件夹没有配置http_target时使用）
+  base_url: "http://127.0.0.1:5001"
+  
+  # 请求超时时间（秒）
+  timeout: 5
+  
+  # 是否启用文件类型过滤
+  enable_file_filter: true
+  
+  # 监听的文件类型（只有这些类型的文件变化才会发送HTTP通知）
+  watched_extensions: ['.csv', '.xlsx', '.xls', '.txt']
+  
+  # 是否启用事件类型过滤
+  enable_event_filter: true
+  
+  # 允许的事件类型（只有这些事件才会发送HTTP通知）
+  allowed_events: ['created', 'modified']
+  
+  # 是否发送详细的事件通知（除了CSV通知外）
+  send_event_notifications: false
+  
+  # 重试配置
+  retry:
+    # 是否启用重试
+    enabled: true
+    
+    # 最大重试次数
+    max_attempts: 3
+    
+    # 重试间隔（秒）
+    retry_delay: 2

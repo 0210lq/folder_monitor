@@ -1,0 +1,85 @@
+# 多URL配置示例
+# 展示如何为不同的监听文件夹配置不同的HTTP目标URL
+
+# 监听配置
+monitor:
+  folders:
+    # 配置文件夹 - 发送到配置处理服务
+    - path: "D:/configs"
+      name: "配置文件夹监听"
+      enabled: true
+      http_target: "http://127.0.0.1:5001/config"
+    
+    # 数据文件夹 - 发送到数据处理服务
+    - path: "D:/data"
+      name: "数据文件夹监听"
+      enabled: true
+      http_target: "http://127.0.0.1:5001/data"
+    
+    # CSV文件夹 - 发送到CSV处理服务
+    - path: "D:/csv_files"
+      name: "CSV文件夹监听"
+      enabled: true
+      http_target: "http://127.0.0.1:5001/csv"
+    
+    # 日志文件夹 - 发送到日志分析服务
+    - path: "D:/logs"
+      name: "日志文件夹监听"
+      enabled: true
+      http_target: "http://127.0.0.1:5001/logs"
+    
+    # 图片文件夹 - 发送到图片处理服务
+    - path: "D:/images"
+      name: "图片文件夹监听"
+      enabled: true
+      http_target: "http://127.0.0.1:5001/images"
+    
+    # 文档文件夹 - 发送到文档处理服务
+    - path: "D:/documents"
+      name: "文档文件夹监听"
+      enabled: true
+      http_target: "http://127.0.0.1:5001/documents"
+
+  settings:
+    listen_subfolders: true
+    monitor_interval: 1
+    event_delay: 0.5
+    stop_after_event: 30
+    enable_file_filter: true
+    watched_extensions: ['.xlsx', '.xls', '.csv', '.txt', '.log', '.jpg', '.png', '.pdf', '.doc', '.docx']
+    ignored_folders: ['.git', '__pycache__', '.vscode', 'node_modules']
+
+# 事件配置
+events:
+  listen_types: ["created", "modified"]
+  ignore_types: ["deleted", "moved"]
+  check_md5: true
+  md5_check_interval: 5
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  file: "monitor.log"
+
+# 执行配置
+execution:
+  auto_restart: true
+  max_restart_count: 10
+  restart_interval: 60
+
+# HTTP配置
+http:
+  enabled: true
+  # 默认URL（当文件夹没有配置http_target时使用）
+  base_url: "http://127.0.0.1:5001/default"
+  timeout: 5
+  enable_file_filter: true
+  watched_extensions: ['.csv', '.xlsx', '.xls', '.txt', '.log', '.jpg', '.png', '.pdf', '.doc', '.docx']
+  enable_event_filter: true
+  allowed_events: ['created', 'modified']
+  send_event_notifications: false
+  retry:
+    enabled: true
+    max_attempts: 3
+    retry_delay: 2

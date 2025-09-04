@@ -1,0 +1,15 @@
+# 文件夹监听器依赖包
+# -*- coding: utf-8 -*-
+
+# 文件系统监听
+watchdog>=2.1.9
+
+# YAML配置文件支持
+PyYAML>=6.0
+
+# HTTP请求支持
+requests>=2.25.0
+
+# 测试依赖（可选）
+# pytest>=6.0
+# pytest-cov>=2.0
